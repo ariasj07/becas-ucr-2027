@@ -10,246 +10,268 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style type="text/tailwindcss">
     body { font-family: 'Sora', sans-serif; }
-    h2 { @apply text-2xl font-semibold text-neutral-900 mt-20 mb-6 scroll-mt-8 flex items-baseline gap-3; }
+    h2 { @apply text-2xl md:text-3xl font-semibold text-neutral-900 mt-24 mb-6 scroll-mt-24 flex items-baseline gap-3; }
     h2 span { @apply text-sky-600 text-base font-semibold; }
     h3 { @apply text-lg font-semibold text-neutral-900 mt-10 mb-3; }
-    h4 { @apply font-semibold text-neutral-900 mt-8 mb-3; }
+    h4 { @apply font-semibold text-neutral-900 mb-2; }
     p, li { @apply text-neutral-600 leading-relaxed; }
     section ul { @apply list-disc pl-5 space-y-2; }
     section ol { @apply list-decimal pl-5 space-y-3; }
-    section ul ul { @apply mt-2; }
+    section ul ul, section ol ul { @apply mt-2; }
     strong { @apply text-neutral-900 font-semibold; }
     code { @apply text-sm bg-neutral-100 text-neutral-800 px-1.5 py-0.5 rounded; }
-    a { @apply text-sky-700 hover:underline; }
+    main a { @apply text-sky-700 hover:underline; }
+    .lead { @apply text-neutral-500 mb-6; }
     .tbl { @apply my-6 overflow-x-auto rounded-xl border border-neutral-200; }
     .tbl table { @apply w-full text-sm text-left; }
-    .tbl th { @apply bg-neutral-50 font-semibold text-neutral-900 px-4 py-3 border-b border-neutral-200; }
+    .tbl th { @apply bg-neutral-50 font-semibold text-neutral-900 px-4 py-3 border-b border-neutral-200 whitespace-nowrap; }
     .tbl td { @apply px-4 py-3 border-b border-neutral-100 text-neutral-600 align-top; }
     .tbl tr:last-child td { @apply border-b-0; }
+    .card { @apply rounded-xl border border-neutral-200 p-5; }
+    .qa { @apply grid gap-4 sm:grid-cols-2 my-6; }
+    .tag { @apply text-xs font-semibold uppercase tracking-wide text-sky-600 mb-1; }
+    .warn { @apply rounded-xl bg-red-50 border border-red-100 p-4 text-sm text-red-900 mt-3; }
+    .warn strong { @apply text-red-900; }
+    .tip { @apply rounded-xl bg-amber-50 border border-amber-100 p-4 text-sm text-amber-900 mt-4; }
+    .tip strong { @apply text-amber-900; }
     .note { @apply text-sm text-neutral-500 italic mt-3; }
     .faq { @apply border-b border-neutral-200 py-5; }
-    .faq h4 { @apply mt-0 mb-2; }
+    .ai-item { @apply flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-neutral-100 text-left w-full; }
+    .ai-item img { @apply w-5 h-5; }
+    .ai-item b { @apply block text-sm font-semibold text-neutral-900; }
+    .ai-item small { @apply block text-xs text-neutral-500; }
   </style>
 </head>
 <body class="bg-white text-neutral-800 antialiased">
-<main class="max-w-3xl mx-auto px-6 py-16 md:py-24">
 
-  <header>
+<header class="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-neutral-100">
+  <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+    <a href="#" class="font-semibold text-neutral-900 text-sm">Becas UCR <span class="text-neutral-400 font-normal">2026–2027</span></a>
+    <div class="relative" id="ai">
+      <button onclick="toggleAI()" class="flex items-center gap-2 text-sm font-medium border border-neutral-200 rounded-lg px-3 py-1.5 hover:bg-neutral-50">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg>
+        Pregúntale a una IA
+        <svg class="w-3 h-3 text-neutral-400" viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 7.5l4.5 4.5 4.5-4.5z"/></svg>
+      </button>
+      <div id="ai-menu" class="hidden absolute right-0 mt-2 w-72 bg-white border border-neutral-200 rounded-xl shadow-lg p-1.5">
+        <button class="ai-item" onclick="openAI('chatgpt')"><img src="https://cdn.simpleicons.org/openai/000000" alt=""><span><b>Abrir en ChatGPT</b><small>Pregúntale sobre esta guía</small></span></button>
+        <button class="ai-item" onclick="openAI('claude')"><img src="https://cdn.simpleicons.org/claude/D97757" alt=""><span><b>Abrir en Claude</b><small>Pregúntale sobre esta guía</small></span></button>
+        <button class="ai-item" onclick="openAI('perplexity')"><img src="https://cdn.simpleicons.org/perplexity/1FB8CD" alt=""><span><b>Abrir en Perplexity</b><small>Pregúntale sobre esta guía</small></span></button>
+        <div class="h-px bg-neutral-100 my-1"></div>
+        <button class="ai-item" onclick="copyGuide()"><svg class="w-5 h-5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg><span><b id="copy-label">Copiar guía</b><small>Para pegarla en cualquier IA</small></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 py-16 md:py-20">
+<div id="guia">
+  <section>
     <p class="text-sm font-semibold tracking-widest text-sky-600 uppercase">Ciclo 2026 – 2027</p>
     <h1 class="text-4xl md:text-5xl font-bold text-neutral-900 mt-3 leading-tight">Guía del Sistema de Becas UCR</h1>
-    <p class="mt-5 text-lg">Todo sobre el Sistema de Becas de la Universidad de Costa Rica, administrado por la <strong>Oficina de Becas y Atención Socioeconómica (OBAS)</strong> y regido por el <em>Reglamento de Adjudicación de Becas a la Población Estudiantil (RABPE)</em>.</p>
-  </header>
+    <p class="mt-5 text-lg">Para que no te quede ni una sola duda: no solo fechas y listas, sino <strong>para qué sirve cada trámite, qué hace la UCR detrás de cámaras y qué pasa en cada escenario</strong>.</p>
+  </section>
 
   <div class="mt-10 rounded-2xl bg-sky-50 border border-sky-100 p-6">
-    <p class="text-sm font-semibold text-sky-700 uppercase tracking-wide">Aviso importante de fechas</p>
-    <p class="mt-2 text-neutral-700">Si aplicás para el <strong>I Ciclo Lectivo 2027</strong>, la solicitud web de Beca Socioeconómica se llena del <strong>martes 15 de diciembre de 2026 (8:00 a.m.)</strong> al <strong>jueves 17 de diciembre de 2026 (11:59 p.m.)</strong>.</p>
+    <p class="text-sm font-semibold text-sky-700 uppercase tracking-wide">Alerta de fechas inmediatas</p>
+    <p class="mt-2 text-neutral-700">Si vas a solicitar Beca Socioeconómica para el <strong>I Ciclo Lectivo 2027</strong>, el formulario web abre del <strong>martes 15 de diciembre de 2026 (8:00 a.m.)</strong> al <strong>jueves 17 de diciembre de 2026 (11:59 p.m.)</strong>.</p>
+    <a href="https://becassolicitudes.ucr.ac.cr/" class="inline-block mt-4 text-sm font-semibold bg-sky-600 text-white rounded-lg px-4 py-2 hover:bg-sky-700 hover:no-underline" style="color:#fff">Ir a la plataforma de solicitudes →</a>
+  </div>
+
+  <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+    <div class="card"><p class="tag">Paso 1</p><p class="font-semibold text-neutral-900">15–17 dic</p><p class="text-xs">Llenar solicitud web</p></div>
+    <div class="card"><p class="tag">Paso 2</p><p class="font-semibold text-neutral-900">18 dic, 4–5 ene</p><p class="text-xs">Subir documentos</p></div>
+    <div class="card"><p class="tag">Paso 3</p><p class="font-semibold text-neutral-900">11 feb 2027</p><p class="text-xs">Ver resultados</p></div>
+    <div class="card"><p class="tag">Paso 4</p><p class="font-semibold text-neutral-900">5 días hábiles</p><p class="text-xs">Para apelar</p></div>
   </div>
 
   <nav class="mt-14">
     <p class="text-sm font-semibold text-neutral-900 mb-4">Contenido</p>
     <ol class="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm list-none p-0">
-      <li><a href="#quien">1. ¿Quién puede solicitar beca?</a></li>
-      <li><a href="#fechas">2. Fechas clave</a></li>
-      <li><a href="#tipos">3. Tipos de becas</a></li>
-      <li><a href="#proceso">4. Proceso y documentos</a></li>
-      <li><a href="#mantener">5. Requisitos para mantener la beca</a></li>
-      <li><a href="#perdida">6. Causales de pérdida y sanciones</a></li>
-      <li><a href="#recursos">7. Recursos y cambios socioeconómicos</a></li>
-      <li><a href="#faq">8. Preguntas frecuentes</a></li>
-      <li><a href="#contacto">9. Directorio de contacto</a></li>
+      <li><a href="#obas">1. ¿Qué es la OBAS?</a></li>
+      <li><a href="#quien">2. ¿Quién puede solicitar?</a></li>
+      <li><a href="#calendario">3. El calendario explicado</a></li>
+      <li><a href="#categorias">4. Categorías 1 a 5</a></li>
+      <li><a href="#beneficios">5. Beneficios complementarios</a></li>
+      <li><a href="#bau">6. Becas por Actividades (BAU)</a></li>
+      <li><a href="#proceso">7. El proceso de solicitud</a></li>
+      <li><a href="#matricula">8. Matrícula, créditos y dinero</a></li>
+      <li><a href="#rendimiento">9. Rendimiento académico</a></li>
+      <li><a href="#perdida">10. Lo que NUNCA debés hacer</a></li>
+      <li><a href="#defensa">11. Los 3 trámites de defensa</a></li>
+      <li><a href="#faq">12. Preguntas frecuentes</a></li>
+      <li><a href="#contacto">13. Directorio de contacto</a></li>
     </ol>
   </nav>
 
+  <section id="obas">
+    <h2><span>01</span>¿Qué es la OBAS y cómo funciona?</h2>
+    <div class="qa">
+      <div class="card"><h4>¿Qué es la OBAS?</h4><p class="text-sm">La <strong>Oficina de Becas y Atención Socioeconómica</strong>. Recibe tu solicitud, investiga tu situación económica, te asigna una categoría, deposita los beneficios y vigila que cumplás el reglamento.</p></div>
+      <div class="card"><h4>¿Para qué existe?</h4><p class="text-sm">Para que nadie admitido en la UCR deje de estudiar por falta de dinero. <strong>No es un préstamo</strong>: no lo devolvés al graduarte, siempre que no mintás en tus datos.</p></div>
+    </div>
+    <h3>¿Cómo decide la UCR qué beca darte?</h3>
+    <p>Con un <strong>Estudio Socioeconómico</strong>. Un profesional en Trabajo Social analiza los ingresos familiares, cuántas personas dependen de ese dinero, si alquilan o tienen casa propia, deudas, enfermedades crónicas, bienes (carros, propiedades) y el colegio del que saliste. Además, la UCR cruza datos con la <strong>CCSS, el Registro Nacional y Hacienda</strong> para verificar que todo sea real.</p>
+  </section>
+
   <section id="quien">
-    <h2><span>01</span>¿Quién puede solicitar beca en la UCR?</h2>
-    <p>De acuerdo con el Reglamento de Adjudicación de Becas, pueden solicitar beca socioeconómica:</p>
-    <ol class="mt-4">
-      <li><strong>Población estudiantil costarricense.</strong></li>
-      <li><strong>Población extranjera con residencia permanente</strong> en Costa Rica.</li>
-      <li><strong>Población extranjera</strong> amparada por tratados u otros instrumentos internacionales vigentes (ej. estatus de refugiado o asilado).</li>
-      <li><strong>Población extranjera que haya cursado al menos los últimos tres años de enseñanza secundaria en Costa Rica</strong>, fundamentado en su condición socioeconómica.</li>
+    <h2><span>02</span>¿Quién puede solicitar beca?</h2>
+    <h3>Sí podés solicitar si sos:</h3>
+    <ol>
+      <li><strong>Costarricense</strong> admitido/a o estudiante regular de la UCR.</li>
+      <li><strong>Extranjero/a con residencia permanente</strong> en Costa Rica.</li>
+      <li><strong>Extranjero/a bajo protección internacional</strong> (refugiado, asilado o convenios vigentes).</li>
+      <li><strong>Extranjero/a que cursó al menos los últimos 3 años de colegio en Costa Rica</strong> (comprobando necesidad económica).</li>
     </ol>
-    <p class="note">Segundas carreras: después de obtener la primera titulación máxima de grado (bachillerato o licenciatura), si la condición socioeconómica lo requiere, se puede solicitar beca únicamente para una segunda carrera de grado o para un primer título de posgrado.</p>
+    <h3>Casos especiales</h3>
+    <div class="qa">
+      <div class="card"><h4>¿Ya tengo un título universitario?</h4><p class="text-sm">Con tu primera titulación máxima de grado (bachillerato o licenciatura), podés pedir beca <strong>únicamente</strong> para una segunda carrera de grado o un primer posgrado, si tu situación lo justifica.</p></div>
+      <div class="card"><h4>¿Apenas voy a entrar?</h4><p class="text-sm">Solo si ya fuiste <strong>admitido/a en carrera</strong> (o estás en el proceso oficial de admisión con carné asignado).</p></div>
+    </div>
   </section>
 
-  <section id="fechas">
-    <h2><span>02</span>Fechas clave</h2>
-    <h3>Beca Socioeconómica — I Ciclo Lectivo 2027</h3>
+  <section id="calendario">
+    <h2><span>03</span>El calendario explicado</h2>
+    <p class="lead">Proceso I Ciclo Lectivo 2027 (Beca Socioeconómica): qué se hace y qué pasa si se te pasa la fecha.</p>
     <div class="tbl"><table>
-      <tr><th>Etapa</th><th>Fecha y horario</th><th>Detalles</th></tr>
-      <tr><td><strong>Consulta de documentos generales</strong></td><td>A partir del 16 de noviembre de 2026</td><td>Disponible en <code>becas.ucr.ac.cr</code> para ir reuniendo papeles.</td></tr>
-      <tr><td><strong>Presentación de solicitud web</strong></td><td><strong>15, 16 y 17 de diciembre de 2026</strong></td><td>Desde las 8:00 a.m. del martes 15 hasta las 11:59 p.m. del jueves 17.</td></tr>
-      <tr><td><strong>Adjuntar documentos probatorios</strong></td><td><strong>18 de diciembre de 2026, y 4 y 5 de enero de 2027</strong></td><td>Hasta las 11:59 p.m. Solo para quienes finalizaron y enviaron la solicitud web.</td></tr>
-      <tr><td><strong>Publicación de resultados</strong></td><td><strong>11 de febrero de 2027</strong></td><td>Consulta en línea en el sitio de la OBAS con número de carné y clave.</td></tr>
+      <tr><th>Etapa</th><th>Fechas</th><th>¿Qué se hace?</th><th>¿Y si se me pasa?</th></tr>
+      <tr><td><strong>1. Preparación</strong></td><td>Desde el 16 nov 2026</td><td>Revisás en <code>becas.ucr.ac.cr</code> qué papeles pedirán y los reunís en PDF.</td><td>Nada, todavía podés conseguirlos, pero mejor tenerlos listos.</td></tr>
+      <tr><td><strong>2. Solicitud web</strong></td><td><strong>15, 16 y 17 dic 2026</strong><br><span class="text-xs">8:00 a.m. del 15 a 11:59 p.m. del 17</span></td><td>Llenás el formulario con datos de tu familia, ingresos y gastos, y le das <strong>Enviar</strong>.</td><td><strong class="text-red-700">Perdés la oportunidad para el I Ciclo 2027.</strong> Pagás el ciclo completo y pedís beca hasta mayo (II Ciclo).</td></tr>
+      <tr><td><strong>3. Subir documentos</strong></td><td><strong>18 dic 2026, 4 y 5 ene 2027</strong><br><span class="text-xs">hasta 11:59 p.m.</span></td><td>Subís PDFs/fotos de cédulas, colillas de pago y declaraciones juradas que el sistema te pidió.</td><td>La solicitud se anula o se resuelve sin pruebas (casi siempre rechazo o categoría muy baja).</td></tr>
+      <tr><td><strong>4. Resultados</strong></td><td><strong>11 feb 2027</strong></td><td>Entrás a <em>Consulta Personal</em> con carné y clave para ver tu categoría.</td><td>Nada grave, pero desde ese día solo tenés <strong>5 días hábiles</strong> para apelar.</td></tr>
     </table></div>
-    <h3>Otros periodos importantes</h3>
+    <h3>Otros procesos durante el año</h3>
     <ul>
-      <li><strong>II Ciclo Lectivo:</strong> las solicitudes para estudiantes regulares sin beca, que deben renovarla (cada 5-6 años o por resolución) o que no consolidaron matrícula en dos ciclos anteriores suelen abrirse a <strong>mediados de mayo</strong> (ej. 18 al 21 de mayo).</li>
-      <li><strong>Becas por Actividades Universitarias (BAU, I Ciclo 2027):</strong>
-        <ul>
-          <li>Designaciones de régimen de horas (P-9) para beca de participación: <strong>4 al 13 de enero de 2027</strong>.</li>
-          <li>Renuncia a becas por actividades universitarias: <strong>4 al 13 de enero de 2027</strong>.</li>
-          <li>Recepción de recursos de revocatoria de BAU: <strong>26 de enero al 1 de febrero de 2027</strong>.</li>
-        </ul>
-      </li>
-      <li><strong>Depósitos de beneficios económicos (Becas 4 y 5):</strong> mensuales, 5 entregas por ciclo lectivo ordinario, usualmente en los primeros días hábiles de cada mes a partir de las 5:00 p.m. Es obligatorio registrar una cuenta bancaria activa en la plataforma de la OBAS.</li>
+      <li><strong>Solicitud para el II Ciclo:</strong> usualmente a <strong>mediados de mayo</strong>. Para quienes no pidieron en diciembre, perdieron la beca por no matricular dos ciclos seguidos, o deben renovarla.</li>
+      <li><strong>BAU (I Ciclo 2027):</strong> designaciones de Horas Estudiante/Asistente (P-9) y renuncias del <strong>4 al 13 de enero de 2027</strong>; recursos de revocatoria del <strong>26 de enero al 1 de febrero de 2027</strong>.</li>
     </ul>
   </section>
-
-  <section id="tipos">
-    <h2><span>03</span>Tipos de becas</h2>
-
-    <h3>A. Beca Socioeconómica (Categorías 1 a 5)</h3>
-    <p>Se asigna según el estudio socioeconómico del grupo familiar (ingresos, egresos, cantidad de miembros, vivienda, bienes, colegio de procedencia, etc.). Existen <strong>5 categorías</strong>:</p>
+  <section id="categorias">
+    <h2><span>04</span>Categorías 1 a 5: ¿qué cubre cada una?</h2>
+    <p class="lead">Según tu nivel de necesidad: 1 es la ayuda básica y 5 la máxima.</p>
     <div class="tbl"><table>
-      <tr><th>Categoría</th><th>Matrícula</th><th>Otros costos*</th><th>Beneficios complementarios</th></tr>
-      <tr><td><strong>1</strong></td><td><strong>45%</strong></td><td>45%</td><td>Préstamo de libros.</td></tr>
-      <tr><td><strong>2</strong></td><td><strong>70%</strong></td><td>70%</td><td>Préstamo de libros.</td></tr>
-      <tr><td><strong>3</strong></td><td><strong>90%</strong></td><td>90%</td><td>Préstamo de libros, Transporte (según distancia/necesidad).</td></tr>
-      <tr><td><strong>4</strong></td><td><strong>100%</strong></td><td>100%</td><td>Préstamo de libros, Optometría, Transporte, Alimentación (parcial/total según disponibilidad), Residencias / Reubicación Geográfica, Gastos de Carrera (en casos calificados).</td></tr>
-      <tr><td><strong>5</strong></td><td><strong>100%</strong></td><td>100%</td><td><strong>Todos:</strong> monto económico mensual para Gastos de Carrera, Alimentación, Transporte, Residencias Estudiantiles o Reubicación Geográfica, Préstamo de Libros y Optometría.</td></tr>
+      <tr><th>Categoría</th><th>Matrícula</th><th>Otros costos*</th><th>¿Dinero o beneficios extra?</th></tr>
+      <tr><td><strong>1</strong></td><td><strong>45%</strong><br><span class="text-xs">pagás el 55%</span></td><td>45%</td><td>Solo préstamo de libros.</td></tr>
+      <tr><td><strong>2</strong></td><td><strong>70%</strong><br><span class="text-xs">pagás el 30%</span></td><td>70%</td><td>Solo préstamo de libros.</td></tr>
+      <tr><td><strong>3</strong></td><td><strong>90%</strong><br><span class="text-xs">pagás el 10%</span></td><td>90%</td><td>Préstamo de libros y posible ayuda de transporte.</td></tr>
+      <tr><td><strong>4</strong></td><td><strong>100%</strong><br><span class="text-xs">no pagás matrícula</span></td><td>100%</td><td>Préstamo de libros, optometría, transporte, alimentación (según disponibilidad), residencias/reubicación y gastos de carrera en casos calificados.</td></tr>
+      <tr><td><strong>5</strong></td><td><strong>100%</strong><br><span class="text-xs">no pagás matrícula</span></td><td>100%</td><td><strong>Acceso completo:</strong> dinero mensual para gastos de carrera, alimentación, transporte, residencias o reubicación geográfica, préstamo de libros y optometría.</td></tr>
     </table></div>
-    <p class="note">*Otros costos incluyen laboratorios, actividad deportiva, derechos de graduación, reconocimiento de estudios y cursos por tutoría o suficiencia.</p>
+    <p class="note">*Otros costos: el mismo descuento aplica a laboratorios, actividad deportiva, derechos de graduación, reconocimiento de estudios y exámenes por suficiencia o tutoría. El seguro estudiantil y la cuota de bienestar estudiantil suelen ser montos simbólicos que a veces se cobran aparte.</p>
+  </section>
 
-    <h3>B. Beneficios complementarios</h3>
-    <p>Apoyos adicionales a la exoneración de matrícula para estudiantes con beca socioeconómica (principalmente categorías 4 y 5, y algunos para 1-3):</p>
-    <ol class="mt-4">
-      <li><strong>Monto económico para Gastos de Carrera:</strong> ayuda monetaria mensual depositada en la cuenta bancaria del estudiante (beca 5 de oficio, y beca 4 según criterio).</li>
-      <li><strong>Alimentación:</strong> becas de comedor universitario (desayuno, almuerzo, cena) o depósito económico único/mensual equivalente según la modalidad vigente en la sede.</li>
-      <li><strong>Residencias Estudiantiles:</strong> alojamiento gratuito en instalaciones de la UCR para quienes viven lejos de su sede. Hay residencias en Sede Rodrigo Facio (San Pedro), Sede de Occidente (San Ramón y Recinto de Tacares), Sede del Atlántico (Turrialba y Recinto de Guápiles), Sede de Guanacaste (Liberia), Sede del Pacífico (Puntarenas), Sede del Caribe (Limón) y Sede del Sur (Golfito).</li>
-      <li><strong>Reubicación Geográfica:</strong> ayuda económica mensual para pagar alquiler cuando no hay cupo en residencias y el estudiante debe trasladarse de zona para estudiar.</li>
-      <li><strong>Transporte:</strong> ayuda económica para pasajes de bus/tren para quienes viajan diariamente desde zonas alejadas.</li>
-      <li><strong>Préstamo de Libros:</strong> textos académicos durante todo el ciclo lectivo sin costo.</li>
-      <li><strong>Optometría:</strong> ayuda para la compra de anteojos graduados.</li>
+  <section id="beneficios">
+    <h2><span>05</span>Beneficios complementarios</h2>
+    <p class="lead">Ayudas <strong>adicionales</strong> a no pagar matrícula. Algunas se asignan de oficio con Beca 5; otras se solicitan en la plataforma de la OBAS cuando ya tenés categoría.</p>
+    <div class="qa">
+      <div class="card"><p class="tag">Dinero</p><h4>Gastos de Carrera</h4><p class="text-sm">Transferencia bancaria para materiales, fotocopias, internet, libros o gastos básicos. Con <strong>Beca 5</strong> se deposita mensualmente: 5 entregas por ciclo, usualmente los primeros días hábiles del mes después de las 5:00 p.m.</p></div>
+      <div class="card"><p class="tag">Comida</p><h4>Alimentación</h4><p class="text-sm">Según sede y modalidad: <strong>subsidio en sodas/comedores</strong> (desayuno, almuerzo o cena gratis o rebajados) o un <strong>depósito</strong> a tu cuenta.</p></div>
+      <div class="card"><p class="tag">Vivienda</p><h4>Residencias Estudiantiles</h4><p class="text-sm">Alojamiento <strong>gratuito</strong> en edificios de la UCR para quienes viven muy lejos. Hay en Rodrigo Facio (San Pedro), Occidente (San Ramón y Tacares), Atlántico (Turrialba y Guápiles), Guanacaste (Liberia), Pacífico (Puntarenas), Caribe (Limón) y Sur (Golfito).</p></div>
+      <div class="card"><p class="tag">Vivienda</p><h4>Reubicación Geográfica</h4><p class="text-sm">Ayuda mensual para <strong>pagar alquiler</strong> cerca de la UCR cuando calificás pero <strong>no hay cupo en residencias</strong>. No podés tener residencia y reubicación a la vez.</p></div>
+      <div class="card"><p class="tag">Movilidad</p><h4>Transporte</h4><p class="text-sm">Ayuda para pasajes de bus o tren si viajás todos los días desde una zona o cantón alejado.</p></div>
+      <div class="card"><p class="tag">Estudio</p><h4>Préstamo de Libros</h4><p class="text-sm">Te prestan gratis los libros del ciclo; solo los devolvés en buen estado. Para <strong>todas las categorías (1 a 5)</strong>.</p></div>
+      <div class="card sm:col-span-2"><p class="tag">Salud</p><h4>Optometría</h4><p class="text-sm">Ayuda para comprar anteojos graduados si los necesitás para estudiar (generalmente Beca 4 y 5).</p></div>
+    </div>
+  </section>
+
+  <section id="bau">
+    <h2><span>06</span>Becas por Actividades Universitarias (BAU)</h2>
+    <p>No dependen del dinero de tu familia, sino de tu <strong>mérito académico</strong> o tu <strong>participación</strong> en la vida universitaria.</p>
+    <div class="tip"><strong>¿Se combinan con la socioeconómica? Sí.</strong> Con Beca 5 no te dan dinero extra por matrícula ya cubierta, pero recibís el reconocimiento en tu expediente; y con <strong>Horas Asistente / Horas Estudiante</strong>, además de la exoneración, <strong>te pagan por hora trabajada</strong>.</div>
+    <ol class="mt-6">
+      <li><strong>Excelencia Académica:</strong> primer ingreso con nota de admisión de <strong>9.0 o más</strong> (escala 0 a 10); regulares con promedio ponderado anual de <strong>9.0 o más</strong> y <strong>15 créditos o más</strong> consolidados en cada ciclo del año anterior.</li>
+      <li><strong>Participación:</strong> grupos oficiales de la UCR (deportes, danza, teatro, coro, grupos culturales) o trabajo en <strong>Horas Estudiante / Horas Asistente</strong>.</li>
+      <li><strong>Representación:</strong> cargos en la FEUCR, Asociaciones de Estudiantes, Consejo Universitario o Consejos de Escuela/Facultad.</li>
+      <li><strong>Otros reconocimientos:</strong> premios nacionales o internacionales relevantes (ej. Olimpiadas científicas en secundaria).</li>
     </ol>
-
-    <h3>C. Becas por Actividades Universitarias (BAU)</h3>
-    <p>Son independientes de la situación socioeconómica y <strong>se pueden disfrutar de forma simultánea</strong> con la beca socioeconómica (si ya tenés 100% de exoneración, no se duplica el dinero de matrícula, pero podés recibir los reconocimientos o beneficios asociados). Consisten en exoneración total o parcial de la matrícula:</p>
-    <ol class="mt-4">
-      <li><strong>Excelencia Académica:</strong>
-        <ul>
-          <li><strong>Primer ingreso:</strong> nota de admisión equivalente a <strong>9.0 o superior</strong> (escala de 0 a 10).</li>
-          <li><strong>Estudiantes regulares:</strong> promedio ponderado anual de <strong>9.0 o superior</strong>, con carga consolidada de <strong>15 créditos</strong> o más en cada ciclo ordinario del año anterior.</li>
-        </ul>
-      </li>
-      <li><strong>Participación:</strong> por participar en grupos artísticos, culturales, deportivos o recreativos oficiales de la UCR, o por laborar bajo el régimen de <strong>Horas Estudiante, Horas Asistente o Horas Asistente de Posgrado</strong> (además del pago por hora).</li>
-      <li><strong>Representación:</strong> para puestos de representación estudiantil (FEUCR, Asociaciones de Estudiantes, Consejo Universitario, Consejos de Área/Facultad/Escuela).</li>
-      <li><strong>Otros reconocimientos:</strong> premios nacionales o internacionales relevantes (ej. Olimpiadas científicas en secundaria para primer ingreso, o premios universitarios).</li>
-    </ol>
-
-    <h3>D. Posgrado y Condición Laboral</h3>
-    <ul>
-      <li><strong>Sistema de Estudios de Posgrado (SEP):</strong> beca socioeconómica (promedio mínimo de <strong>8.0</strong>) o Excelencia Académica en Posgrado (promedio de <strong>9.0 o superior</strong> con al menos 9 créditos por ciclo).</li>
-      <li><strong>Condición Laboral (funcionarios UCR):</strong> personas funcionarias activas con al menos medio tiempo o pensionadas tienen exoneración de matrícula según la Convención Colectiva, manteniendo promedio de al menos 7.0 en grado u 8.0 en posgrado.</li>
-    </ul>
   </section>
 
   <section id="proceso">
-    <h2><span>04</span>Proceso paso a paso y documentos</h2>
-    <ol>
-      <li><strong>Revisar la lista de documentos:</strong> entrar a <code>becas.ucr.ac.cr</code> y descargar la <em>Lista General de Documentos</em> para preparar todo en PDF o imagen legible.</li>
-      <li><strong>Llenar el formulario web:</strong> en las fechas exactas (15-17 de diciembre 2026) en <code>becassolicitudes.ucr.ac.cr</code> con carné y contraseña. Completar todos los módulos (datos personales, grupo familiar, ingresos, gastos, bienes).</li>
-      <li><strong>Enviar el formulario:</strong> hacer clic en finalizar/enviar y guardar el comprobante. El sistema indica la lista personalizada de documentos a subir.</li>
-      <li><strong>Subir los documentos:</strong> en las fechas habilitadas (18 de diciembre 2026, 4 y 5 de enero 2027). <strong>Si no subís los documentos a tiempo, la solicitud se anula o se resuelve sin respaldo.</strong></li>
-      <li><strong>Consultar el resultado:</strong> el 11 de febrero de 2027 en <em>Consulta Personal</em> en la web de la OBAS.</li>
-    </ol>
-
-    <h3>Documentos generales usualmente solicitados</h3>
+    <h2><span>07</span>El proceso de solicitud</h2>
+    <div class="space-y-4">
+      <div class="card"><p class="tag">Paso 1</p><h4>Llenar el formulario web (<code>becassolicitudes.ucr.ac.cr</code>)</h4><p class="text-sm">Crea tu perfil socioeconómico con datos de <strong>todas las personas que viven bajo tu mismo techo</strong> (papá, mamá, hermanos, abuelos, pareja, etc.): cuánto ganan, en qué trabajan y qué pagan.</p><p class="text-sm mt-2"><strong>Consejo:</strong> no dejés espacios en blanco sin explicar; si alguien no trabaja, indicalo. Al darle <strong>Enviar</strong>, el sistema genera tu <strong>lista personalizada</strong> de documentos.</p></div>
+      <div class="card"><p class="tag">Paso 2</p><h4>Subir los documentos probatorios</h4><p class="text-sm mb-3">La prueba de que lo que escribiste es verdad. Casi siempre piden:</p>
+        <ul class="text-sm">
+          <li><strong>Identificaciones:</strong> cédula por ambos lados (18+), TIM (12 a 17), certificado de nacimiento del TSE (menores de 12), o DIMEX/pasaporte (extranjeros).</li>
+          <li><strong>Colegio (primer ingreso):</strong> si saliste de colegio <strong>privado, subvencionado o del extranjero</strong>, carta del colegio con la mensualidad y si tuviste beca. De colegio público en Costa Rica usualmente no la piden.</li>
+          <li><strong>Ingresos:</strong> asalariados, constancia salarial o colillas + orden patronal de la CCSS; independientes o informales (ventas, construcción, trabajos ocasionales), <strong>Declaración Jurada de Ingresos por Cuenta Propia</strong> (en <code>becas.ucr.ac.cr</code>); pensionados, constancia de pensión (CCSS, Hacienda, Pensión Alimentaria).</li>
+          <li><strong>Gastos y situaciones especiales:</strong> recibos de alquiler/hipoteca, deudas formales, o dictámenes médicos por enfermedades crónicas con gastos altos.</li>
+        </ul></div>
+      <div class="card"><p class="tag">Paso 3</p><h4>Verificación (detrás de cámaras)</h4><p class="text-sm">Mientras esperás, la OBAS cruza tus datos con la CCSS, el Registro Público de Propiedades y Vehículos y Hacienda. A veces una persona trabajadora social te llama para aclarar algo o hace una visita domiciliaria.</p></div>
+    </div>
+  </section>
+  <section id="matricula">
+    <h2><span>08</span>Matrícula, créditos y dinero</h2>
+    <h3>¿Debo pagar la matrícula antes de saber si tengo beca?</h3>
+    <p><strong>No.</strong> Los resultados (11 de febrero de 2027) salen <strong>antes</strong> de la fecha límite de pago. Con Beca 4 o 5, tu recibo sale en ₡0 (o solo con cobros mínimos no exonerables).</p>
+    <h3>¿Qué es "consolidar matrícula" y por qué importan los 12 créditos?</h3>
     <ul>
-      <li><strong>Identificación del grupo familiar:</strong>
-        <ul>
-          <li>Costarricenses de 18 años o más: cédula de identidad por ambos lados.</li>
-          <li>Costarricenses de 12 a 17 años: Tarjeta de Identidad de Menores (TIM).</li>
-          <li>Costarricenses menores de 12 años: certificación de nacimiento del TSE.</li>
-          <li>Extranjeros: pasaporte o DIMEX vigente (si está vencido, comprobante de cita o solicitud de renovación).</li>
-        </ul>
-      </li>
-      <li><strong>Procedencia de secundaria (primer ingreso):</strong> si egresó de colegio <strong>privado, subvencionado o del exterior</strong>, certificación del colegio con año de conclusión, mensualidad cobrada sin beca, y si tuvo beca (porcentaje y motivo).</li>
-      <li><strong>Ingresos de todos los miembros que trabajen:</strong>
-        <ul>
-          <li><em>Asalariados:</em> constancia salarial o colillas de pago recientes, orden patronal de la CCSS.</li>
-          <li><em>Independientes / cuenta propia:</em> formulario oficial de <em>Declaración Jurada de Ingresos por Cuenta Propia</em> (en la web de OBAS).</li>
-          <li><em>Pensionados:</em> constancia de pensión (CCSS, Hacienda, Poder Judicial, Pensión Alimentaria).</li>
-          <li><em>Desempleados:</em> constancia de despido/renuncia o declaración jurada.</li>
-        </ul>
-      </li>
-      <li><strong>Egresos y deudas:</strong> recibos de alquiler, hipoteca, préstamos, servicios públicos o declaración jurada de deudas (si aplica).</li>
-      <li><strong>Situaciones especiales:</strong> declaración jurada si padre o madre no convive con el grupo familiar; dictámenes médicos en caso de enfermedades crónicas con gastos elevados.</li>
+      <li><strong>Consolidar matrícula</strong> es quedar oficialmente inscrito en tus cursos después de la matrícula ordinaria, ampliación y retiros ordinarios.</li>
+      <li><strong>Regla de los 12 créditos (Artículo 18):</strong> para el <strong>100% de los beneficios</strong>, consolidá al menos <strong>12 créditos por ciclo ordinario</strong> (I y II ciclo).</li>
+      <li><strong>¿Con menos de 12 (ej. 9)?</strong> No perdés la beca, pero <strong>se rebaja proporcionalmente</strong> (menos exoneración y menos dinero).</li>
+      <li><strong>Excepciones:</strong> si estás terminando la carrera, por choque de horarios certificado por tu escuela, o por salud/discapacidad avalada por la UCR, podés gestionar una <strong>excepción de carga académica</strong>.</li>
     </ul>
+    <h3>¿Cómo recibo el dinero?</h3>
+    <ol>
+      <li>Tené una <strong>cuenta bancaria en colones a tu nombre</strong> (usualmente BCR, Banco Nacional o Banco Popular).</li>
+      <li>Registrá tu <strong>IBAN</strong> en la plataforma de la OBAS durante el periodo de <strong>Gestión de Cuentas Bancarias</strong>.</li>
+      <li>Si no la registrás a tiempo, el dinero no se pierde, pero el depósito se atrasa hasta que completés el trámite.</li>
+    </ol>
   </section>
 
-  <section id="mantener">
-    <h2><span>05</span>Requisitos para mantener la beca</h2>
-    <p>Una vez otorgada, <strong>no tenés que volver a solicitarla cada año</strong>: es permanente mientras cumplas los requisitos y hasta que la OBAS pida actualización (usualmente cada 5-6 años). Hay dos reglas de oro:</p>
-
-    <h3>1. Carga académica mínima (Artículo 18)</h3>
-    <ul>
-      <li>Matricular y <strong>consolidar al menos 12 créditos por ciclo lectivo ordinario</strong> (I y II ciclo).</li>
-      <li>Con menos de 12 créditos, los beneficios (exoneración y monto económico) se reducen proporcionalmente, salvo excepciones justificadas (últimos créditos del plan de estudios, choque de horarios certificado por la escuela, o discapacidad/enfermedad avalada por la UCR).</li>
-    </ul>
-
-    <h3>2. Rendimiento académico mínimo (Artículos 20 y 21)</h3>
-    <ul>
-      <li><strong>Grado:</strong> Promedio Ponderado Anual (o modificado) de al menos <strong>7.0</strong>.</li>
-      <li><strong>Posgrado:</strong> promedio de al menos <strong>8.0</strong> y no reprobar dos cursos en el mismo ciclo.</li>
-    </ul>
-
-    <h4>¿Y si el promedio anual en grado baja de 7.0?</h4>
-    <p>La beca <strong>no se pierde de inmediato</strong>; se aplica una reducción gradual:</p>
+  <section id="rendimiento">
+    <h2><span>09</span>Rendimiento académico</h2>
+    <p>La beca es <strong>permanente</strong> (no la pedís cada año), pero debés mantener un <strong>Promedio Ponderado Anual (PPA) de al menos 7.0</strong> en grado (u <strong>8.0</strong> en posgrado).</p>
+    <div class="qa">
+      <div class="card"><h4>¿Si pierdo un curso?</h4><p class="text-sm">No te quita la beca automáticamente. Importa tu <strong>promedio del año</strong> (I y II ciclo combinados).</p></div>
+      <div class="card"><h4>¿Si el promedio queda bajo 7.0?</h4><p class="text-sm">No te la quitan de golpe: hay una <strong>rebaja gradual</strong> para que te recuperés.</p></div>
+    </div>
     <div class="tbl"><table>
-      <tr><th>Categoría</th><th>Original</th><th>1.er año (−20%)</th><th>2.º año (−40%)</th><th>3.er año (−2 categorías)</th><th>4.º año</th></tr>
-      <tr><td><strong>Beca 1</strong></td><td>45%</td><td>25%</td><td>5%</td><td>Beca 0 (0%)</td><td><strong>Exclusión</strong></td></tr>
-      <tr><td><strong>Beca 2</strong></td><td>70%</td><td>50%</td><td>30%</td><td>Beca 0 (0%)</td><td><strong>Exclusión</strong></td></tr>
-      <tr><td><strong>Beca 3</strong></td><td>90%</td><td>70%</td><td>50%</td><td>45%</td><td><strong>Exclusión</strong></td></tr>
-      <tr><td><strong>Beca 4</strong></td><td>100%</td><td>80%</td><td>60%</td><td>70%</td><td><strong>Exclusión</strong></td></tr>
-      <tr><td><strong>Beca 5</strong></td><td>100% + monto</td><td>80% del monto</td><td>60% del monto</td><td>90% matrícula</td><td><strong>Exclusión</strong></td></tr>
+      <tr><th>Categoría</th><th>1.er año (−20%)</th><th>2.º año (−40%)</th><th>3.er año (−2 categorías)</th><th>4.º año</th></tr>
+      <tr><td><strong>Beca 1 (45%)</strong></td><td>25%</td><td>5%</td><td>0% (Beca 0)</td><td><strong class="text-red-700">Exclusión</strong></td></tr>
+      <tr><td><strong>Beca 2 (70%)</strong></td><td>50%</td><td>30%</td><td>0% (Beca 0)</td><td><strong class="text-red-700">Exclusión</strong></td></tr>
+      <tr><td><strong>Beca 3 (90%)</strong></td><td>70%</td><td>50%</td><td>45%</td><td><strong class="text-red-700">Exclusión</strong></td></tr>
+      <tr><td><strong>Beca 4 (100%)</strong></td><td>80%</td><td>60%</td><td>70%</td><td><strong class="text-red-700">Exclusión</strong></td></tr>
+      <tr><td><strong>Beca 5 (100% + ₡)</strong></td><td>80% del monto</td><td>60% del monto</td><td>90% matrícula (sin ₡)</td><td><strong class="text-red-700">Exclusión</strong></td></tr>
     </table></div>
-    <p><strong>Recuperación:</strong> si recuperás el promedio de 7.0 o más, la categoría original se reasigna <strong>de oficio</strong> el año lectivo siguiente. Si llegás a ser excluido (4 años con promedio menor a 7.0), debés esperar un año tras recuperar el promedio para volver a solicitar beca.</p>
+    <p><strong>¿Cómo recupero la original?</strong> Apenas subás tu promedio anual a <strong>7.0 o más</strong>, te devuelven tu categoría <strong>automáticamente</strong> al año siguiente.</p>
   </section>
 
   <section id="perdida">
-    <h2><span>06</span>Causales de pérdida y sanciones</h2>
-    <p>Según el <strong>Artículo 17</strong> del Reglamento, se pierde la beca por:</p>
-    <ol class="mt-4">
-      <li><strong>Inactividad:</strong> no consolidar matrícula por <strong>dos ciclos lectivos ordinarios consecutivos</strong> (el III ciclo / verano no cuenta).</li>
-      <li><strong>Falsificación u omisión de datos:</strong> información falsa, omitir ingresos/bienes o <strong>no reportar en un máximo de 3 meses una mejora en la situación socioeconómica</strong> (Artículo 14).
-        <div class="mt-3 rounded-xl bg-red-50 border border-red-100 p-4 text-sm text-red-900"><strong class="text-red-900">Sanción:</strong> pérdida de todo derecho a becas hasta por <strong class="text-red-900">3 años lectivos consecutivos</strong>, obligación de <strong class="text-red-900">devolver todo el dinero recibido</strong> desde el cambio no reportado (más inflación anual) y <strong class="text-red-900">bloqueo de matrícula</strong> hasta cancelar la deuda.</div>
-      </li>
-      <li><strong>Incumplimiento</strong> de las demás disposiciones del reglamento.</li>
+    <h2><span>10</span>Lo que NUNCA debés hacer</h2>
+    <ol>
+      <li><strong>No reportar mejoras económicas (regla de los 3 meses):</strong> si conseguís trabajo formal, alguien en tu casa gana mucho más o tu economía mejora, tenés <strong>3 meses máximo</strong> para reportarlo a la OBAS.
+        <div class="warn"><strong>Si te quedás callado y la UCR se da cuenta:</strong> te quitan la beca hasta por <strong>3 años</strong>, devolvés <strong>todo el dinero recibido</strong> desde el día del cambio (con ajuste por inflación) y te <strong>bloquean la matrícula</strong> hasta pagar la deuda.</div></li>
+      <li><strong>Mentir o falsificar documentos:</strong> la misma sanción severa (pérdida por 3 años, devolución de dinero y bloqueo de matrícula).</li>
+      <li><strong>Dejar de estudiar 2 ciclos seguidos:</strong> si no consolidás matrícula en dos ciclos ordinarios consecutivos (ej. I y II), perdés la beca automáticamente y la pedís desde cero al volver. El III ciclo (verano) no cuenta.</li>
     </ol>
   </section>
 
-  <section id="recursos">
-    <h2><span>07</span>Recursos y cambios socioeconómicos</h2>
-    <h3>A. Recurso de Revocatoria</h3>
-    <p>Si la categoría asignada no refleja tu realidad económica:</p>
-    <ol class="mt-4">
-      <li><strong>Plazo:</strong> <strong>5 días hábiles</strong> a partir de la publicación de los resultados.</li>
-      <li><strong>Procedimiento:</strong> descargá el <em>Formulario de Recurso de Revocatoria</em> en <code>becas.ucr.ac.cr</code>, completalo, redactá una carta explicativa y adjuntá pruebas nuevas o actualizadas.</li>
-      <li><strong>Envío:</strong> todo desde tu <strong>correo institucional (<code>@ucr.ac.cr</code>)</strong> al correo de becas de tu sede/recinto, con tu número de carné en el asunto.</li>
-    </ol>
-    <h3>B. Recurso de Apelación</h3>
-    <p>Si rechazan la revocatoria, tenés <strong>5 días hábiles</strong> desde la notificación para presentar un <strong>Recurso de Apelación</strong> por escrito y justificado ante la <strong>Vicerrectoría de Vida Estudiantil (ViVE)</strong>.</p>
-    <h3>C. Revisión por cambio socioeconómico</h3>
-    <p>Si durante el año algo <strong>afecta negativamente</strong> la economía de tu hogar (despido de un proveedor, fallecimiento, enfermedad grave, divorcio, reducción de jornada), podés pedir una <strong>Revisión de Beca por Cambio Socioeconómico en cualquier momento del año</strong>, enviando el formulario con las pruebas (ej. carta de despido, liquidación) al correo de tu sede.</p>
+  <section id="defensa">
+    <h2><span>11</span>¿No estás conforme o tu economía empeoró?</h2>
+    <p class="lead">Los 3 trámites de defensa, que mucha gente confunde:</p>
+    <div class="space-y-4">
+      <div class="card"><p class="tag">1 · Ante la OBAS</p><h4>Recurso de Revocatoria</h4><p class="text-sm"><strong>Para qué:</strong> que la OBAS revise tu caso si creés que te dieron una categoría muy baja o te rechazaron injustamente.<br><strong>Cuándo:</strong> <strong>5 días hábiles</strong> exactos después de los resultados (desde el 11 de febrero de 2027).<br><strong>Cómo:</strong> llenás el formulario de revocatoria (en <code>becas.ucr.ac.cr</code>), escribís una carta explicando por qué necesitás más ayuda, adjuntás pruebas nuevas y lo enviás desde tu <strong>correo institucional (<code>@ucr.ac.cr</code>)</strong> al correo de becas de tu sede.</p></div>
+      <div class="card"><p class="tag">2 · Segunda instancia</p><h4>Recurso de Apelación</h4><p class="text-sm"><strong>Para qué:</strong> si la OBAS rechazó tu revocatoria, le pedís a la <strong>Vicerrectoría de Vida Estudiantil (ViVE)</strong> que revise el caso.<br><strong>Cuándo:</strong> <strong>5 días hábiles</strong> después de que te notifican el rechazo.</p></div>
+      <div class="card"><p class="tag">3 · Cualquier momento</p><h4>Revisión por Cambio Socioeconómico</h4><p class="text-sm"><strong>Para qué:</strong> que te suban la beca porque <strong>algo malo pasó en tu casa después de tenerla</strong> (despido, fallecimiento, enfermedad grave, divorcio, reducción de jornada).<br><strong>Cuándo:</strong> <strong>en cualquier momento del año</strong>. Enviás el formulario con pruebas (ej. carta de despido) a tu sede.</p></div>
+    </div>
   </section>
 
   <section id="faq">
-    <h2><span>08</span>Preguntas frecuentes</h2>
-    <div class="faq"><h4>¿Debo pagar la matrícula si todavía no tengo el resultado de la beca?</h4><p>No. El calendario de la UCR está diseñado para que los resultados de beca (11 de febrero de 2027) salgan <strong>antes</strong> del cobro de la matrícula.</p></div>
-    <div class="faq"><h4>¿Si tengo Beca 5 y trabajo, pierdo la beca?</h4><p>No necesariamente, pero <strong>estás obligado a reportar el ingreso</strong> en un máximo de 3 meses. La OBAS reevaluará tu caso. No reportarlo sí causa la pérdida total y sanción económica.</p></div>
-    <div class="faq"><h4>¿Puedo tener Beca Socioeconómica y Excelencia u Horas Asistente al mismo tiempo?</h4><p>Sí. Las Becas por Actividades Universitarias (BAU) son compatibles con la Beca Socioeconómica y sus beneficios complementarios.</p></div>
-    <div class="faq"><h4>¿Qué pasa si retiro un curso y quedo con menos de 12 créditos?</h4><p>En un retiro ordinario, la beca se afecta proporcionalmente. Si es un <strong>retiro justificado</strong> (salud, choque laboral, etc., aprobado por la escuela), podés gestionar ante la OBAS que no se afecte.</p></div>
-    <div class="faq border-b-0"><h4>¿Dónde recibo el dinero de la Beca 5 o los beneficios complementarios?</h4><p>Por transferencia a una cuenta a tu nombre (usualmente Banco de Costa Rica, Banco Nacional o Banco Popular) que debés registrar en la plataforma de la OBAS en el periodo de <em>Gestiones de Cuentas Bancarias</em>.</p></div>
+    <h2><span>12</span>Preguntas frecuentes</h2>
+    <div class="faq"><h4>¿Si trabajo a medio tiempo pierdo mi Beca 5?</h4><p>No necesariamente. Lo obligatorio es <strong>reportar el ingreso</strong> en menos de 3 meses. La OBAS reevalúa: podés mantenerla o pasar a Beca 4. El error fatal es ocultarlo.</p></div>
+    <div class="faq"><h4>¿Si retiro un curso y quedo con menos de 12 créditos?</h4><p><strong>Retiro ordinario:</strong> la beca baja proporcionalmente ese ciclo. <strong>Retiro justificado</strong> (aprobado por tu escuela por salud, trabajo o fuerza mayor): presentás la resolución a la OBAS para que <strong>no</strong> te afecte.</p></div>
+    <div class="faq"><h4>Mis padres están divorciados y uno no me ayuda, ¿pongo sus ingresos?</h4><p>No ponés los ingresos de alguien que no vive con vos ni te aporta, pero <strong>debés justificarlo</strong> con una Declaración Jurada. Si recibís pensión alimentaria, sí reportás el monto.</p></div>
+    <div class="faq"><h4>¿Tengo que renovar la beca todos los años?</h4><p><strong>No.</strong> Se mantiene sola mientras matricules al menos 12 créditos y tengas promedio de 7.0 o más. La OBAS pide actualizar documentos cada 5 o 6 años (o si detecta algún cambio).</p></div>
+    <div class="faq border-b-0"><h4>¿El verano (III Ciclo) tiene beca?</h4><p>Sí, tu exoneración aplica también en el III Ciclo, aunque los depósitos mensuales de gastos de carrera suelen ser solo de los ciclos ordinarios (I y II).</p></div>
   </section>
-
   <section id="contacto">
-    <h2><span>09</span>Directorio de contacto</h2>
+    <h2><span>13</span>Directorio de contacto</h2>
     <div class="grid sm:grid-cols-2 gap-4">
-      <a href="https://becas.ucr.ac.cr/" class="block rounded-xl border border-neutral-200 p-5 hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Sitio oficial (con chat)</p><p class="font-semibold text-neutral-900 mt-1">becas.ucr.ac.cr</p></a>
-      <a href="https://becassolicitudes.ucr.ac.cr/" class="block rounded-xl border border-neutral-200 p-5 hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Plataforma de solicitudes</p><p class="font-semibold text-neutral-900 mt-1">becassolicitudes.ucr.ac.cr</p></a>
-      <a href="mailto:becas@ucr.ac.cr" class="block rounded-xl border border-neutral-200 p-5 hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Correo (Rodrigo Facio)</p><p class="font-semibold text-neutral-900 mt-1">becas@ucr.ac.cr</p></a>
-      <a href="https://facebook.com/UCR.OBAS" class="block rounded-xl border border-neutral-200 p-5 hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Facebook oficial</p><p class="font-semibold text-neutral-900 mt-1">UCR.OBAS</p></a>
+      <a href="https://becas.ucr.ac.cr/" class="card block hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Web oficial y chat en línea</p><p class="font-semibold text-neutral-900 mt-1">becas.ucr.ac.cr</p></a>
+      <a href="https://becassolicitudes.ucr.ac.cr/" class="card block hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Plataforma de solicitudes</p><p class="font-semibold text-neutral-900 mt-1">becassolicitudes.ucr.ac.cr</p></a>
+      <a href="mailto:becas@ucr.ac.cr" class="card block hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Correo Sede Rodrigo Facio</p><p class="font-semibold text-neutral-900 mt-1">becas@ucr.ac.cr</p></a>
+      <a href="https://facebook.com/UCR.OBAS" class="card block hover:no-underline hover:border-sky-300 transition"><p class="text-sm text-neutral-500">Facebook (avisan depósitos y fechas)</p><p class="font-semibold text-neutral-900 mt-1">UCR.OBAS</p></a>
     </div>
     <h3>Teléfonos por sede y recinto</h3>
     <div class="tbl"><table>
@@ -266,8 +288,27 @@
       <tr><td>Sede Interuniversitaria de Alajuela</td><td>2511-7963</td></tr>
     </table></div>
   </section>
+</div>
 
   <footer class="mt-24 pt-8 border-t border-neutral-200 text-sm text-neutral-400">Guía informativa no oficial. Confirmá siempre en <a href="https://becas.ucr.ac.cr/">becas.ucr.ac.cr</a>.</footer>
 </main>
+
+<script>
+  const prompt = () => `Leé esta guía sobre las becas de la UCR 2026-2027: ${location.href} . Consultá también la web oficial https://becas.ucr.ac.cr/ para confirmar que la información esté actualizada. Quiero hacerte preguntas sobre las becas de la UCR.`;
+  const urls = {
+    chatgpt: q => `https://chatgpt.com/?hints=search&q=${q}`,
+    claude: q => `https://claude.ai/new?q=${q}`,
+    perplexity: q => `https://www.perplexity.ai/search?q=${q}`
+  };
+  const menu = document.getElementById('ai-menu');
+  function toggleAI() { menu.classList.toggle('hidden'); }
+  function openAI(k) { window.open(urls[k](encodeURIComponent(prompt())), '_blank'); menu.classList.add('hidden'); }
+  function copyGuide() {
+    navigator.clipboard.writeText(document.getElementById('guia').innerText);
+    const l = document.getElementById('copy-label'); l.textContent = '¡Copiada!';
+    setTimeout(() => l.textContent = 'Copiar guía', 1500);
+  }
+  document.addEventListener('click', e => { if (!document.getElementById('ai').contains(e.target)) menu.classList.add('hidden'); });
+</script>
 </body>
 </html>
